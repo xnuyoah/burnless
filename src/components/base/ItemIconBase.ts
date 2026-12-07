@@ -4,7 +4,7 @@ import { useUserCustomIconsStore } from '@/stores/userCustomIcon.ts';
 
 import type { CommonIconItemType } from '@/core/icon.ts';
 import type { ColorStyleValue, ColorValue } from '@/core/color.ts';
-import { ALL_ACCOUNT_ICONS, DEFAULT_ACCOUNT_ICON, ALL_CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '@/consts/icon.ts';
+import { ALL_ACCOUNT_ICONS, DEFAULT_ACCOUNT_ICON, LEGACY_ACCOUNT_ICON_ID_TO_EMOJI_SYMBOL, ALL_CATEGORY_ICONS, DEFAULT_CATEGORY_ICON, LEGACY_CATEGORY_ICON_ID_TO_EMOJI_SYMBOL } from '@/consts/icon.ts';
 import { DEFAULT_ICON_COLOR, DEFAULT_ACCOUNT_COLOR, DEFAULT_CATEGORY_COLOR, DEFAULT_COLOR_STYLE_VARIABLE } from '@/consts/color.ts';
 import { emojiIconIdToSymbolId, ensureEmojiSprite, isEmojiIconId } from '@/lib/emojiSprite.ts';
 
@@ -78,20 +78,42 @@ export function useItemIconBase(props: CommonIconProps) {
         return iconInfo.icon;
     }
 
-    const isEmojiIcon = computed<boolean>(() => {
-        if (props.iconType !== 'category') {
-            return false;
+    // Resolves legacy Line Awesome icon ids (stored in existing user data)
+    // to Noto Color Emoji symbol ids. Emoji ids pass through unchanged.
+    function resolveEmojiSymbolId(iconId: string | number, legacyIconIdToEmojiSymbol: Record<string, string>): string | undefined {
+        if (isNumber(iconId)) {
+            iconId = iconId.toString();
         }
 
-        return isEmojiIconId(props.iconId);
-    });
+        if (isEmojiIconId(iconId)) {
+            return emojiIconIdToSymbolId(iconId);
+        }
+
+        return legacyIconIdToEmojiSymbol[iconId];
+    }
 
     const emojiSymbolId = computed<string>(() => {
-        if (!isEmojiIcon.value) {
+        let symbolId: string | undefined = undefined;
+
+        if (props.iconType === 'account') {
+            symbolId = resolveEmojiSymbolId(props.iconId, LEGACY_ACCOUNT_ICON_ID_TO_EMOJI_SYMBOL) || 'ne2-xianjin';
+        } else if (props.iconType === 'category') {
+            symbolId = resolveEmojiSymbolId(props.iconId, LEGACY_CATEGORY_ICON_ID_TO_EMOJI_SYMBOL) || 'ne-other';
+        } else if (props.iconType === 'fixed') {
+            if (isEmojiIconId(props.iconId)) {
+                symbolId = emojiIconIdToSymbolId(props.iconId);
+            }
+        }
+
+        if (!symbolId) {
             return '';
         }
 
-        return `#${emojiIconIdToSymbolId(props.iconId)}`;
+        return `#${symbolId}`;
+    });
+
+    const isEmojiIcon = computed<boolean>(() => {
+        return emojiSymbolId.value.length > 0;
     });
 
     watch(isEmojiIcon, (value) => {
