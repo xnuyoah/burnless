@@ -197,7 +197,7 @@ const allLanguages = computed<LanguageOption[]>(() => getAllLanguageOptions(fals
 const forceShowRefreshBrowserCacheMenu = computed<boolean>(() => versionClickCount.value >= 5);
 
 const documentUrl = computed<string>(() => {
-    if (getCurrentLanguageTag() === 'zh-Hans' || getCurrentLanguageTag() === 'zh-Hant') {
+    if (getCurrentLanguageTag() === 'zh-Hans') {
         return 'https://ezbookkeeping.mayswind.net/zh_Hans/faq/';
     } else {
         return 'https://ezbookkeeping.mayswind.net/faq/';

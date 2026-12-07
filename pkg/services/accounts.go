@@ -310,14 +310,6 @@ func (s *AccountService) CreateAccounts(c core.Context, mainAccount *models.Acco
 		for i := 0; i < len(allInitTransactions); i++ {
 			transaction := allInitTransactions[i]
 
-			insertTransactionSavePointName := "insert_transaction"
-			err := userDataDb.SetSavePoint(sess, insertTransactionSavePointName)
-
-			if err != nil {
-				log.Errorf(c, "[accounts.CreateAccounts] failed to set save point \"%s\", because %s", insertTransactionSavePointName, err.Error())
-				return err
-			}
-
 			createdRows, err := sess.Insert(transaction)
 
 			if err != nil || createdRows < 1 { // maybe another transaction has same time
@@ -325,13 +317,6 @@ func (s *AccountService) CreateAccounts(c core.Context, mainAccount *models.Acco
 					log.Warnf(c, "[accounts.CreateAccounts] cannot create transaction, because %s, regenerate transaction time value", err.Error())
 				} else {
 					log.Warnf(c, "[accounts.CreateAccounts] cannot create transaction, regenerate transaction time value")
-				}
-
-				err = userDataDb.RollbackToSavePoint(sess, insertTransactionSavePointName)
-
-				if err != nil {
-					log.Errorf(c, "[accounts.CreateAccounts] failed to rollback to save point \"%s\", because %s", insertTransactionSavePointName, err.Error())
-					return err
 				}
 
 				sameSecondLatestTransaction := &models.Transaction{}
@@ -472,14 +457,6 @@ func (s *AccountService) ModifyAccounts(c core.Context, mainAccount *models.Acco
 		for i := 0; i < len(addInitTransactions); i++ {
 			transaction := addInitTransactions[i]
 
-			insertTransactionSavePointName := "insert_transaction"
-			err := userDataDb.SetSavePoint(sess, insertTransactionSavePointName)
-
-			if err != nil {
-				log.Errorf(c, "[accounts.ModifyAccounts] failed to set save point \"%s\", because %s", insertTransactionSavePointName, err.Error())
-				return err
-			}
-
 			createdRows, err := sess.Insert(transaction)
 
 			if err != nil || createdRows < 1 { // maybe another transaction has same time
@@ -487,13 +464,6 @@ func (s *AccountService) ModifyAccounts(c core.Context, mainAccount *models.Acco
 					log.Warnf(c, "[accounts.ModifyAccounts] cannot create trasaction, because %s, regenerate transaction time value", err.Error())
 				} else {
 					log.Warnf(c, "[accounts.ModifyAccounts] cannot create trasaction, regenerate transaction time value")
-				}
-
-				err = userDataDb.RollbackToSavePoint(sess, insertTransactionSavePointName)
-
-				if err != nil {
-					log.Errorf(c, "[accounts.ModifyAccounts] failed to rollback to save point \"%s\", because %s", insertTransactionSavePointName, err.Error())
-					return err
 				}
 
 				sameSecondLatestTransaction := &models.Transaction{}

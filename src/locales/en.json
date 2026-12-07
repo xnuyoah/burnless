@@ -5,31 +5,8 @@
         }
     },
     "language": {
-        "German": "German",
-        "Greek": "Greek",
         "English": "English",
-        "Spanish": "Spanish",
-        "French": "French",
-        "Hindi": "Hindi",
-        "Indonesian": "Indonesian",
-        "Italian": "Italian",
-        "Japanese": "Japanese",
-        "Kannada": "Kannada",
-        "Korean": "Korean",
-        "Dutch": "Dutch",
-        "Polish": "Polish",
-        "Portuguese (Brazil)": "Portuguese (Brazil)",
-        "Romanian": "Romanian",
-        "Russian": "Russian",
-        "Slovak": "Slovak",
-        "Slovenian": "Slovenian",
-        "Tamil": "Tamil",
-        "Thai": "Thai",
-        "Turkish": "Turkish",
-        "Ukrainian": "Ukrainian",
-        "Vietnamese": "Vietnamese",
-        "Chinese (Simplified)": "Chinese (Simplified)",
-        "Chinese (Traditional)": "Chinese (Traditional)"
+        "Chinese (Simplified)": "Chinese (Simplified)"
     },
     "default": {
         "currency": "USD",

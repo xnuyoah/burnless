@@ -57,9 +57,7 @@ const (
 
 // Database types
 const (
-	MySqlDbType    string = "mysql"
-	PostgresDbType string = "postgres"
-	Sqlite3DbType  string = "sqlite3"
+	Sqlite3DbType string = "sqlite3"
 )
 
 // Object Storage types
@@ -74,12 +72,7 @@ const (
 	OpenAILLMProvider                    string = "openai"
 	OpenAICompatibleLLMProvider          string = "openai_compatible"
 	OpenAIResponsesCompatibleLLMProvider string = "openai_responses_compatible"
-	AnthropicLLMProvider                 string = "anthropic"
-	AnthropicCompatibleLLMProvider       string = "anthropic_compatible"
 	OpenRouterLLMProvider                string = "openrouter"
-	OllamaLLMProvider                    string = "ollama"
-	LMStudioLLMProvider                  string = "lm_studio"
-	GoogleAILLMProvider                  string = "google_ai"
 )
 
 // LLMThinkingLevel represents the thinking level of a large language model
@@ -173,8 +166,6 @@ const (
 	defaultHttpPort uint16 = 8080
 	defaultDomain   string = "localhost"
 
-	defaultDatabaseHost            string = "127.0.0.1:3306"
-	defaultDatabaseName            string = "ezbookkeeping"
 	defaultDatabaseMaxIdleConn     uint16 = 2
 	defaultDatabaseMaxOpenConn     uint16 = 0
 	defaultDatabaseConnMaxLifetime uint32 = 14400
@@ -185,9 +176,7 @@ const (
 
 	defaultWebDAVRequestTimeout uint32 = 10000 // 10 seconds
 
-	defaultAIRecognitionPictureMaxSize                 uint32 = 10485760 // 10MB
-	defaultAnthropicLargeLanguageModelAPIMaximumTokens uint32 = 1024
-	defaultAnthropicLargeLanguageModelThinkingBudget   uint32 = 1024
+	defaultAIRecognitionPictureMaxSize uint32 = 10485760 // 10MB
 	defaultLargeLanguageModelAPIRequestTimeout         uint32 = 60000 // 60 seconds
 
 	defaultInMemoryDuplicateCheckerCleanupInterval uint32 = 60  // 1 minutes
@@ -220,14 +209,6 @@ const (
 
 // DatabaseConfig represents the database setting config
 type DatabaseConfig struct {
-	DatabaseType     string
-	DatabaseHost     string
-	DatabaseName     string
-	DatabaseUser     string
-	DatabasePassword string
-
-	DatabaseSSLMode string
-
 	DatabasePath string
 
 	MaxIdleConnection     uint16
@@ -290,25 +271,8 @@ type LLMConfig struct {
 	OpenAICompatibleBaseURL                 string
 	OpenAICompatibleAPIKey                  string
 	OpenAICompatibleModelID                 string
-	AnthropicAPIKey                         string
-	AnthropicModelID                        string
-	AnthropicMaxTokens                      uint32
-	AnthropicThinkingBudgetTokens           uint32
-	AnthropicCompatibleBaseURL              string
-	AnthropicCompatibleAPIVersion           string
-	AnthropicCompatibleAPIKey               string
-	AnthropicCompatibleModelID              string
-	AnthropicCompatibleMaxTokens            uint32
-	AnthropicCompatibleThinkingBudgetTokens uint32
 	OpenRouterAPIKey                        string
 	OpenRouterModelID                       string
-	OllamaServerURL                         string
-	OllamaModelID                           string
-	LMStudioServerURL                       string
-	LMStudioToken                           string
-	LMStudioModelID                         string
-	GoogleAIAPIKey                          string
-	GoogleAIModelID                         string
 	LargeLanguageModelAPIRequestTimeout     uint32
 	LargeLanguageModelAPIProxy              string
 	LargeLanguageModelAPISkipTLSVerify      bool
@@ -769,28 +733,9 @@ func loadMCPServerConfiguration(config *Config, configFile *ini.File, sectionNam
 func loadDatabaseConfiguration(config *Config, configFile *ini.File, sectionName string) error {
 	dbConfig := &DatabaseConfig{}
 
-	dbConfig.DatabaseType = getConfigItemStringValue(configFile, sectionName, "type")
-
-	if dbConfig.DatabaseType != MySqlDbType &&
-		dbConfig.DatabaseType != PostgresDbType &&
-		dbConfig.DatabaseType != Sqlite3DbType {
-		return errs.ErrDatabaseTypeInvalid
-	}
-
-	dbConfig.DatabaseHost = getConfigItemStringValue(configFile, sectionName, "host", defaultDatabaseHost)
-	dbConfig.DatabaseName = getConfigItemStringValue(configFile, sectionName, "name", defaultDatabaseName)
-	dbConfig.DatabaseUser = getConfigItemStringValue(configFile, sectionName, "user")
-	dbConfig.DatabasePassword = getConfigItemStringValue(configFile, sectionName, "passwd")
-
-	if dbConfig.DatabaseType == PostgresDbType {
-		dbConfig.DatabaseSSLMode = getConfigItemStringValue(configFile, sectionName, "ssl_mode")
-	}
-
-	if dbConfig.DatabaseType == Sqlite3DbType {
-		staticDBPath := getConfigItemStringValue(configFile, sectionName, "db_path")
-		finalStaticDBPath, _ := getFinalPath(config.WorkingPath, staticDBPath)
-		dbConfig.DatabasePath = finalStaticDBPath
-	}
+	staticDBPath := getConfigItemStringValue(configFile, sectionName, "db_path")
+	finalStaticDBPath, _ := getFinalPath(config.WorkingPath, staticDBPath)
+	dbConfig.DatabasePath = finalStaticDBPath
 
 	dbConfig.MaxIdleConnection = getConfigItemUint16Value(configFile, sectionName, "max_idle_conn", defaultDatabaseMaxIdleConn)
 	dbConfig.MaxOpenConnection = getConfigItemUint16Value(configFile, sectionName, "max_open_conn", defaultDatabaseMaxOpenConn)
@@ -964,18 +909,8 @@ func loadLLMConfiguration(configFile *ini.File, sectionName string) (*LLMConfig,
 		llmConfig.LLMProvider = OpenAICompatibleLLMProvider
 	} else if llmProvider == OpenAIResponsesCompatibleLLMProvider {
 		llmConfig.LLMProvider = OpenAIResponsesCompatibleLLMProvider
-	} else if llmProvider == AnthropicLLMProvider {
-		llmConfig.LLMProvider = AnthropicLLMProvider
-	} else if llmProvider == AnthropicCompatibleLLMProvider {
-		llmConfig.LLMProvider = AnthropicCompatibleLLMProvider
 	} else if llmProvider == OpenRouterLLMProvider {
 		llmConfig.LLMProvider = OpenRouterLLMProvider
-	} else if llmProvider == OllamaLLMProvider {
-		llmConfig.LLMProvider = OllamaLLMProvider
-	} else if llmProvider == LMStudioLLMProvider {
-		llmConfig.LLMProvider = LMStudioLLMProvider
-	} else if llmProvider == GoogleAILLMProvider {
-		llmConfig.LLMProvider = GoogleAILLMProvider
 	} else {
 		return nil, errs.ErrInvalidLLMProvider
 	}
@@ -1007,30 +942,8 @@ func loadLLMConfiguration(configFile *ini.File, sectionName string) (*LLMConfig,
 	llmConfig.OpenAICompatibleAPIKey = getConfigItemStringValue(configFile, sectionName, "openai_compatible_api_key")
 	llmConfig.OpenAICompatibleModelID = getConfigItemStringValue(configFile, sectionName, "openai_compatible_model_id")
 
-	llmConfig.AnthropicAPIKey = getConfigItemStringValue(configFile, sectionName, "anthropic_api_key")
-	llmConfig.AnthropicModelID = getConfigItemStringValue(configFile, sectionName, "anthropic_model_id")
-	llmConfig.AnthropicMaxTokens = getConfigItemUint32Value(configFile, sectionName, "anthropic_max_tokens", defaultAnthropicLargeLanguageModelAPIMaximumTokens)
-	llmConfig.AnthropicThinkingBudgetTokens = getConfigItemUint32Value(configFile, sectionName, "anthropic_thinking_budget_tokens", defaultAnthropicLargeLanguageModelThinkingBudget)
-
-	llmConfig.AnthropicCompatibleBaseURL = getConfigItemStringValue(configFile, sectionName, "anthropic_compatible_base_url")
-	llmConfig.AnthropicCompatibleAPIVersion = getConfigItemStringValue(configFile, sectionName, "anthropic_compatible_api_version")
-	llmConfig.AnthropicCompatibleAPIKey = getConfigItemStringValue(configFile, sectionName, "anthropic_compatible_api_key")
-	llmConfig.AnthropicCompatibleModelID = getConfigItemStringValue(configFile, sectionName, "anthropic_compatible_model_id")
-	llmConfig.AnthropicCompatibleMaxTokens = getConfigItemUint32Value(configFile, sectionName, "anthropic_compatible_max_tokens", defaultAnthropicLargeLanguageModelAPIMaximumTokens)
-	llmConfig.AnthropicCompatibleThinkingBudgetTokens = getConfigItemUint32Value(configFile, sectionName, "anthropic_compatible_thinking_budget_tokens", defaultAnthropicLargeLanguageModelThinkingBudget)
-
 	llmConfig.OpenRouterAPIKey = getConfigItemStringValue(configFile, sectionName, "openrouter_api_key")
 	llmConfig.OpenRouterModelID = getConfigItemStringValue(configFile, sectionName, "openrouter_model_id")
-
-	llmConfig.OllamaServerURL = getConfigItemStringValue(configFile, sectionName, "ollama_server_url")
-	llmConfig.OllamaModelID = getConfigItemStringValue(configFile, sectionName, "ollama_model_id")
-
-	llmConfig.LMStudioServerURL = getConfigItemStringValue(configFile, sectionName, "lm_studio_server_url")
-	llmConfig.LMStudioToken = getConfigItemStringValue(configFile, sectionName, "lm_studio_token")
-	llmConfig.LMStudioModelID = getConfigItemStringValue(configFile, sectionName, "lm_studio_model_id")
-
-	llmConfig.GoogleAIAPIKey = getConfigItemStringValue(configFile, sectionName, "google_ai_api_key")
-	llmConfig.GoogleAIModelID = getConfigItemStringValue(configFile, sectionName, "google_ai_model_id")
 
 	llmConfig.LargeLanguageModelAPIProxy = getConfigItemStringValue(configFile, sectionName, "proxy", "system")
 	llmConfig.LargeLanguageModelAPIRequestTimeout = getConfigItemUint32Value(configFile, sectionName, "request_timeout", defaultLargeLanguageModelAPIRequestTimeout)

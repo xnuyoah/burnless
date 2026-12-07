@@ -2705,14 +2705,6 @@ func (s *TransactionService) doCreateTransaction(c core.Context, database datast
 		relatedTransaction = s.GetRelatedTransferTransaction(transaction)
 	}
 
-	insertTransactionSavePointName := "insert_transaction"
-	err = database.SetSavePoint(sess, insertTransactionSavePointName)
-
-	if err != nil {
-		log.Errorf(c, "[transactions.doCreateTransaction] failed to set save point \"%s\", because %s", insertTransactionSavePointName, err.Error())
-		return err
-	}
-
 	createdRows, err := sess.Insert(transaction)
 
 	if err != nil || createdRows < 1 { // maybe another transaction has same time
@@ -2720,13 +2712,6 @@ func (s *TransactionService) doCreateTransaction(c core.Context, database datast
 			log.Warnf(c, "[transactions.doCreateTransaction] cannot create trasaction, because %s, regenerate transaction time value", err.Error())
 		} else {
 			log.Warnf(c, "[transactions.doCreateTransaction] cannot create trasaction, regenerate transaction time value")
-		}
-
-		err = database.RollbackToSavePoint(sess, insertTransactionSavePointName)
-
-		if err != nil {
-			log.Errorf(c, "[transactions.doCreateTransaction] failed to rollback to save point \"%s\", because %s", insertTransactionSavePointName, err.Error())
-			return err
 		}
 
 		sameSecondLatestTransaction := &models.Transaction{}

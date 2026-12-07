@@ -7,7 +7,6 @@ export const DEFAULT_DOCUMENT_LANGUAGE_FOR_IMPORT_FILE: string = 'en';
 export const SUPPORTED_DOCUMENT_LANGUAGES_FOR_IMPORT_FILE: Record<string, string> = {
     DEFAULT_DOCUMENT_LANGUAGE_FOR_IMPORT_FILE: DEFAULT_DOCUMENT_LANGUAGE_FOR_IMPORT_FILE,
     'zh-Hans': 'zh-Hans',
-    'zh-Hant': 'zh-Hans',
 };
 
 export const IMPORT_FILE_PRESET_TYPE: string = 'preset';

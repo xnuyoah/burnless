@@ -23,7 +23,7 @@ Live Demo: [https://ezbookkeeping-demo.mayswind.net](https://ezbookkeeping-demo.
     - Minimal resource usage, suitable for home servers, NAS and Raspberry Pi
 - **Easy Installation**
     - Docker support
-    - SQLite, MySQL and PostgreSQL support
+    - SQLite support
     - Cross-platform (Windows, macOS, Linux, FreeBSD)
     - Works on x86, amd64, ARM architectures
 - **User-Friendly Interface**
@@ -43,7 +43,7 @@ Live Demo: [https://ezbookkeeping-demo.mayswind.net](https://ezbookkeeping-demo.
     - Scheduled transactions
     - Advanced filtering, search, visualization and analysis
 - **Localization & Internationalization**
-    - Multi-language and multi-currency support
+    - English and Chinese (Simplified) languages, multi-currency support
     - Multiple exchange rate sources with automatic updates
     - Multi-timezone support
     - Custom formats for dates, numbers and currencies

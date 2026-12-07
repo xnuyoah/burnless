@@ -4,7 +4,6 @@ import (
 	"xorm.io/xorm"
 
 	"github.com/mayswind/ezbookkeeping/pkg/core"
-	"github.com/mayswind/ezbookkeeping/pkg/settings"
 )
 
 // Database represents a database instance
@@ -15,20 +14,13 @@ type Database interface {
 	// DoTransaction runs a new database transaction
 	DoTransaction(c core.Context, fn func(sess DatabaseSession) error) error
 
-	// SetSavePoint sets a save point in the current transaction for Postgres
-	SetSavePoint(sess DatabaseSession, savePointName string) error
-
-	// RollbackToSavePoint rolls back to the specified save point in the current transaction for Postgres
-	RollbackToSavePoint(sess DatabaseSession, savePointName string) error
-
 	// SyncStructs updates database structs by database models
 	SyncStructs(beans ...any) error
 }
 
 // XOrmDatabase represents a database instance using xorm
 type XOrmDatabase struct {
-	databaseType string
-	engineGroup  *xorm.EngineGroup
+	engineGroup *xorm.EngineGroup
 }
 
 // NewSession starts a new session with the specified context
@@ -62,26 +54,6 @@ func (db *XOrmDatabase) DoTransaction(c core.Context, fn func(sess DatabaseSessi
 	}
 
 	if err = sess.Commit(); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-// SetSavePoint sets a save point in the current transaction for Postgres
-func (db *XOrmDatabase) SetSavePoint(sess DatabaseSession, savePointName string) error {
-	if db.databaseType == settings.PostgresDbType {
-		_, err := sess.Exec("SAVEPOINT " + savePointName)
-		return err
-	}
-
-	return nil
-}
-
-// RollbackToSavePoint rolls back to the specified save point in the current transaction for Postgres
-func (db *XOrmDatabase) RollbackToSavePoint(sess DatabaseSession, savePointName string) error {
-	if db.databaseType == settings.PostgresDbType {
-		_, err := sess.Exec("ROLLBACK TO SAVEPOINT " + savePointName)
 		return err
 	}
 

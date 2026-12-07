@@ -2896,7 +2896,7 @@ function parse(row, index) {
         let preferredExpenseAmountColor = PresetAmountColor.DefaultExpenseColor;
         let preferredIncomeAmountColor = PresetAmountColor.DefaultIncomeColor;
 
-        if (languageKey !== 'zh-Hans' && languageKey !== 'zh-Hant' && languageKey !== 'ja' && languageKey !== 'ko') {
+        if (languageKey !== 'zh-Hans') {
             preferredExpenseAmountColor = PresetAmountColor.Red;
             preferredIncomeAmountColor = PresetAmountColor.Green;
         }

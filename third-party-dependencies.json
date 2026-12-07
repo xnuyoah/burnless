@@ -69,19 +69,6 @@
         "licenseUrl": "https://github.com/pquerna/otp/blob/v1.5.0/LICENSE"
     },
     {
-        "name": "Go-MySQL-Driver",
-        "url": "https://github.com/go-sql-driver/mysql",
-        "license": "Mozilla Public License 2.0",
-        "licenseUrl": "https://github.com/go-sql-driver/mysql/blob/v1.10.1/LICENSE"
-    },
-    {
-        "name": "pq",
-        "copyright": "Copyright (c) 2011-2013, 'pq' Contributors. Portions Copyright (c) 2011 Blake Mizerany",
-        "url": "https://github.com/lib/pq",
-        "license": "MIT License",
-        "licenseUrl": "https://github.com/lib/pq/blob/v1.12.3/LICENSE"
-    },
-    {
         "name": "go-sqlite3",
         "copyright": "Copyright (c) 2014 Yasuhiro Matsumoto",
         "url": "https://github.com/mattn/go-sqlite3",

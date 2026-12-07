@@ -170,10 +170,6 @@ func getConfigWithoutSensitiveData(config *settings.Config) *settings.Config {
 		return config
 	}
 
-	if clonedConfig.DatabaseConfig.DatabasePassword != "" {
-		clonedConfig.DatabaseConfig.DatabasePassword = "****"
-	}
-
 	if clonedConfig.SMTPConfig.SMTPPasswd != "" {
 		clonedConfig.SMTPConfig.SMTPPasswd = "****"
 	}
@@ -231,24 +227,8 @@ func removeSensitiveDataFromLLMConfig(llmConfig *settings.LLMConfig) {
 			llmConfig.OpenAICompatibleAPIKey = "****"
 		}
 
-		if llmConfig.AnthropicCompatibleAPIKey != "" {
-			llmConfig.AnthropicCompatibleAPIKey = "****"
-		}
-
-		if llmConfig.AnthropicAPIKey != "" {
-			llmConfig.AnthropicAPIKey = "****"
-		}
-
 		if llmConfig.OpenRouterAPIKey != "" {
 			llmConfig.OpenRouterAPIKey = "****"
-		}
-
-		if llmConfig.LMStudioToken != "" {
-			llmConfig.LMStudioToken = "****"
-		}
-
-		if llmConfig.GoogleAIAPIKey != "" {
-			llmConfig.GoogleAIAPIKey = "****"
 		}
 	}
 }

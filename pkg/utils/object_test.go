@@ -12,8 +12,7 @@ func TestClone(t *testing.T) {
 	expectedObject := &settings.Config{
 		Mode: settings.MODE_PRODUCTION,
 		DatabaseConfig: &settings.DatabaseConfig{
-			DatabaseType:          settings.MySqlDbType,
-			DatabaseHost:          "localhost",
+			DatabasePath:          "data/ezbookkeeping.db",
 			ConnectionMaxLifeTime: 60,
 		},
 		LogModes: []string{"console", "file"},
