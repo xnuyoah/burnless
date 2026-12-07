@@ -496,7 +496,7 @@ const vuetify = createVuetify({
         rtl: getRtlLocales(),
         adapter: ((i18nGlobal: Composer) => {
             const instance: LocaleInstance = {
-                name: 'ezBookkeeping i18n',
+                name: '记账不烧心 i18n',
                 decimalSeparator: ref<string>(DecimalSeparator.Default.symbol), // should never use vuetify to format numbers
                 numericGroupSeparator: ref<string>(DigitGroupingSymbol.Default.symbol), // should never use vuetify to format numbers
                 messages: i18nGlobal.messages,
@@ -538,7 +538,7 @@ const vuetify = createVuetify({
     }
 });
 
-// key is in the original i18n text of vuetify (in vuetify/lib/locale/en.js), value is the text in the ezBookkeeping i18n files
+// key is in the original i18n text of vuetify (in vuetify/lib/locale/en.js), value is the text in the 记账不烧心 i18n files
 const vuetifyI18nTextKeyMap: Record<string, string> = {
     'open': 'Open',
     'close': 'Close',

@@ -13,11 +13,11 @@ export const IMPORT_FILE_PRESET_TYPE: string = 'preset';
 
 export const SUPPORTED_IMPORT_FILE_CATEGORY_AND_TYPES: ImportFileCategoryAndTypes[] = [
     {
-        categoryName: 'ezBookkeeping File Format',
+        categoryName: '记账不烧心 File Format',
         fileTypes: [
             {
                 type: 'ezbookkeeping',
-                name: 'ezbookkeeping Data Export File',
+                name: '记账不烧心 Data Export File',
                 extensions: '.csv,.tsv',
                 subTypes: [
                     {

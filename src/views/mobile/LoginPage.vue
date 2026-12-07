@@ -3,6 +3,8 @@
         <f7-login-screen-title>
             <img alt="logo" class="login-page-logo" :src="APPLICATION_LOGO_PATH" />
             <f7-block class="login-page-tile margin-vertical-half">{{ tt('global.app.title') }}</f7-block>
+            <div class="login-page-slogan">Burn less. Sleep easy.</div>
+            <div class="login-page-subtitle margin-bottom-half">A plain, self-hosted ledger</div>
         </f7-login-screen-title>
 
         <f7-list inset v-if="tips">
@@ -96,7 +98,7 @@
 
                 <div class="login-page-powered-by margin-top-half">
                     <span>Powered by</span>
-                    <f7-link @click="openExternalUrl('https://github.com/mayswind/ezbookkeeping')" target="_blank">ezBookkeeping</f7-link>
+                    <f7-link @click="openExternalUrl('https://github.com/mayswind/ezbookkeeping')" target="_blank">记账不烧心</f7-link>
                     <span>{{ version }}</span>
                 </div>
             </f7-block-footer>
@@ -107,7 +109,7 @@
 
             <div class="login-page-powered-by margin-top-half">
                 <span>Powered by</span>
-                <f7-link @click="openExternalUrl('https://github.com/mayswind/ezbookkeeping')" target="_blank">ezBookkeeping</f7-link>
+                <f7-link @click="openExternalUrl('https://github.com/mayswind/ezbookkeeping')" target="_blank">记账不烧心</f7-link>
                 <span>{{ version }}</span>
             </div>
         </f7-toolbar>
@@ -461,6 +463,17 @@ oauth2ClientSessionId.value = generateRandomUUID();
 </script>
 
 <style>
+.login-page-slogan {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.login-page-subtitle {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
 .login-divider > .item-content {
     width: 100%;
     min-height: 0;

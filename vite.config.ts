@@ -157,9 +157,9 @@ export default defineConfig(() => {
                 injectRegister: false,
                 manifestFilename: 'manifest.json',
                 manifest: {
-                    name: 'ezBookkeeping',
-                    short_name: 'ezBookkeeping',
-                    description: 'An open source, powerful, self-hosted personal finance app that is easy to use.',
+                    name: '记账不烧心',
+                    short_name: '记账不烧心',
+                    description: '记账不烧心 — Burn less. Sleep easy. A plain, self-hosted ledger.',
                     theme_color: '#C67E48',
                     background_color: '#F6F7F8',
                     start_url: './',
