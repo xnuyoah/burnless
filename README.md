@@ -60,10 +60,10 @@ burnless 为移动端和桌面端提供了专门优化的界面，并支持 PWA�
 
 ## 截图
 ### 桌面版
-[![burnless](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/desktop/en.png)](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/desktop/en.png)
+[![burnless](docs/screenshots/readme-desktop.png)](docs/screenshots/readme-desktop.png)
 
 ### 移动版
-[![burnless](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/en.png)](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/en.png)
+[![burnless](docs/screenshots/readme-mobile.png)](docs/screenshots/readme-mobile.png)
 
 ## 安装
 ### 使用 Docker 运行
