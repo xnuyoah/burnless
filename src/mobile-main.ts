@@ -48,6 +48,7 @@ import { VueDatePicker } from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 
 import { getI18nOptions } from '@/locales/helpers.ts';
+import { ensureEmojiSprite } from '@/lib/emojiSprite.ts';
 
 import PinCodeInput from '@/components/common/PinCodeInput.vue';
 import MapView from '@/components/common/MapView.vue';
@@ -74,6 +75,9 @@ import ListItemSelectionSheet from '@/components/mobile/ListItemSelectionSheet.v
 import ListItemSelectionPopup from '@/components/mobile/ListItemSelectionPopup.vue';
 import TwoColumnListItemSelectionSheet from '@/components/mobile/TwoColumnListItemSelectionSheet.vue';
 import TreeViewSelectionSheet from '@/components/mobile/TreeViewSelectionSheet.vue';
+import CategoryPickerSheet from '@/components/mobile/CategoryPickerSheet.vue';
+import CustomCategoryWizardSheet from '@/components/mobile/CustomCategoryWizardSheet.vue';
+import EmojiIcon from '@/components/base/EmojiIcon.vue';
 import IconSelectionSheet from '@/components/mobile/IconSelectionSheet.vue';
 import ColorSelectionSheet from '@/components/mobile/ColorSelectionSheet.vue';
 import InformationSheet from '@/components/mobile/InformationSheet.vue';
@@ -142,6 +146,8 @@ const app = createApp(App);
 const pinia = createPinia();
 const i18n = createI18n(getI18nOptions());
 
+ensureEmojiSprite();
+
 registerComponents(app);
 app.use(pinia);
 app.use(i18n);
@@ -173,6 +179,9 @@ app.component('ListItemSelectionSheet', ListItemSelectionSheet);
 app.component('ListItemSelectionPopup', ListItemSelectionPopup);
 app.component('TwoColumnListItemSelectionSheet', TwoColumnListItemSelectionSheet);
 app.component('TreeViewSelectionSheet', TreeViewSelectionSheet);
+app.component('CategoryPickerSheet', CategoryPickerSheet);
+app.component('CustomCategoryWizardSheet', CustomCategoryWizardSheet);
+app.component('EmojiIcon', EmojiIcon);
 app.component('IconSelectionSheet', IconSelectionSheet);
 app.component('ColorSelectionSheet', ColorSelectionSheet);
 app.component('InformationSheet', InformationSheet);

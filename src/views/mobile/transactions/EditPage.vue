@@ -118,17 +118,11 @@
                         <span>{{ tt('None') }}</span>
                     </div>
                 </template>
-                <tree-view-selection-sheet primary-key-field="id" primary-title-field="name"
-                                           primary-icon-field="icon" primary-icon-type-field="iconType" primary-icon-type="category" primary-color-field="color"
-                                           primary-hidden-field="hidden" primary-sub-items-field="subCategories"
-                                           secondary-key-field="id" secondary-value-field="id" secondary-title-field="name"
-                                           secondary-icon-field="icon" secondary-icon-type-field="iconType" secondary-icon-type="category" secondary-color-field="color"
-                                           secondary-hidden-field="hidden"
-                                           :enable-filter="true" :filter-placeholder="tt('Find category')" :filter-no-items-text="tt('No available category')"
-                                           :items="allCategories[CategoryType.Expense]"
-                                           v-model:show="showCategorySheet"
-                                           v-model="transaction.expenseCategoryId">
-                </tree-view-selection-sheet>
+                <category-picker-sheet :category-type="CategoryType.Expense"
+                                       :items="allCategories[CategoryType.Expense]"
+                                       v-model:show="showCategorySheet"
+                                       v-model="transaction.expenseCategoryId">
+                </category-picker-sheet>
             </f7-list-item>
 
             <f7-list-item
@@ -150,17 +144,11 @@
                         <span>{{ tt('None') }}</span>
                     </div>
                 </template>
-                <tree-view-selection-sheet primary-key-field="id" primary-title-field="name"
-                                           primary-icon-field="icon" primary-icon-type-field="iconType" primary-icon-type="category" primary-color-field="color"
-                                           primary-hidden-field="hidden" primary-sub-items-field="subCategories"
-                                           secondary-key-field="id" secondary-value-field="id" secondary-title-field="name"
-                                           secondary-icon-field="icon" secondary-icon-type-field="iconType" secondary-icon-type="category" secondary-color-field="color"
-                                           secondary-hidden-field="hidden"
-                                           :enable-filter="true" :filter-placeholder="tt('Find category')" :filter-no-items-text="tt('No available category')"
-                                           :items="allCategories[CategoryType.Income]"
-                                           v-model:show="showCategorySheet"
-                                           v-model="transaction.incomeCategoryId">
-                </tree-view-selection-sheet>
+                <category-picker-sheet :category-type="CategoryType.Income"
+                                       :items="allCategories[CategoryType.Income]"
+                                       v-model:show="showCategorySheet"
+                                       v-model="transaction.incomeCategoryId">
+                </category-picker-sheet>
             </f7-list-item>
 
             <f7-list-item
@@ -182,17 +170,11 @@
                         <span>{{ tt('None') }}</span>
                     </div>
                 </template>
-                <tree-view-selection-sheet primary-key-field="id" primary-title-field="name"
-                                           primary-icon-field="icon" primary-icon-type-field="iconType" primary-icon-type="category" primary-color-field="color"
-                                           primary-hidden-field="hidden" primary-sub-items-field="subCategories"
-                                           secondary-key-field="id" secondary-value-field="id" secondary-title-field="name"
-                                           secondary-icon-field="icon" secondary-icon-type-field="iconType" secondary-icon-type="category" secondary-color-field="color"
-                                           secondary-hidden-field="hidden"
-                                           :enable-filter="true" :filter-placeholder="tt('Find category')" :filter-no-items-text="tt('No available category')"
-                                           :items="allCategories[CategoryType.Transfer]"
-                                           v-model:show="showCategorySheet"
-                                           v-model="transaction.transferCategoryId">
-                </tree-view-selection-sheet>
+                <category-picker-sheet :category-type="CategoryType.Transfer"
+                                       :items="allCategories[CategoryType.Transfer]"
+                                       v-model:show="showCategorySheet"
+                                       v-model="transaction.transferCategoryId">
+                </category-picker-sheet>
             </f7-list-item>
 
             <f7-list-item

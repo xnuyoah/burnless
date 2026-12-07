@@ -87,6 +87,7 @@ import router from '@/router/desktop.ts';
 
 import { DecimalSeparator, DigitGroupingSymbol } from '@/core/numeral.ts';
 import { getI18nOptions, getRtlLocales } from '@/locales/helpers.ts';
+import { ensureEmojiSprite } from '@/lib/emojiSprite.ts';
 
 import PinCodeInput from '@/components/common/PinCodeInput.vue';
 import MapView from '@/components/common/MapView.vue';
@@ -114,6 +115,9 @@ import FiscalYearStartSelect from '@/components/desktop/FiscalYearStartSelect.vu
 import ColorSelect from '@/components/desktop/ColorSelect.vue';
 import IconSelect from '@/components/desktop/IconSelect.vue';
 import TwoColumnSelect from '@/components/desktop/TwoColumnSelect.vue';
+import CategoryPickerSelect from '@/components/desktop/CategoryPickerSelect.vue';
+import CustomCategoryWizardDialog from '@/components/desktop/CustomCategoryWizardDialog.vue';
+import EmojiIcon from '@/components/base/EmojiIcon.vue';
 import TransactionTagAutoComplete from '@/components/desktop/TransactionTagAutoComplete.vue';
 import ScheduleFrequencySelect from '@/components/desktop/ScheduleFrequencySelect.vue';
 import StepsBar from '@/components/desktop/StepsBar.vue';
@@ -151,6 +155,8 @@ import App from './DesktopApp.vue';
 const app = createApp(App);
 const pinia = createPinia();
 const i18n = createI18n(getI18nOptions()) as I18n<Record<string, unknown>, Record<string, unknown>, Record<string, unknown>, string, false>;
+
+ensureEmojiSprite();
 const vuetify = createVuetify({
     components: {
         VAlert,
@@ -345,8 +351,8 @@ const vuetify = createVuetify({
             light: {
                 dark: false,
                 colors: {
-                    'primary': '#c67e48',
-                    'primary-darken-1': '#b67443',
+                    'primary': '#58cc02',
+                    'primary-darken-1': '#46a302',
                     'on-primary': '#ffffff',
                     'secondary': '#8c8c8c',
                     'secondary-darken-1': '#595754',
@@ -354,36 +360,36 @@ const vuetify = createVuetify({
                     'success': '#4cd964',
                     'success-darken-1': '#40b654',
                     'on-success': '#ffffff',
-                    'info': '#2196f3',
-                    'info-darken-1': '#1e85d7',
+                    'info': '#1cb0f6',
+                    'info-darken-1': '#1899d6',
                     'on-info': '#ffffff',
-                    'warning': '#ff9500',
-                    'warning-darken-1': '#de8201',
+                    'warning': '#ff9600',
+                    'warning-darken-1': '#e07f00',
                     'on-warning': '#ffffff',
-                    'error': '#ff3b30',
-                    'error-darken-1': '#e1342b',
+                    'error': '#ff4b4b',
+                    'error-darken-1': '#ea2b2b',
                     'on-error': '#ffffff',
                     'teal': '#009688',
-                    'background': '#faf8f4',
-                    'on-background': '#413935',
-                    'surface': '#fff',
-                    'on-surface': '#413935',
+                    'background': '#f7f7f7',
+                    'on-background': '#3c3c3c',
+                    'surface': '#ffffff',
+                    'on-surface': '#3c3c3c',
                     'notification-background': '#ffffff',
                     'on-notification-background': '#000',
-                    'grey': '#8c8c8c',
-                    'grey-50': '#fafafa',
-                    'grey-100': '#f0f2f8',
-                    'grey-200': '#eeeeee',
-                    'grey-300': '#e0e0e0',
-                    'grey-400': '#bdbdbd',
-                    'grey-500': '#9e9e9e',
+                    'grey': '#8a8a8a',
+                    'grey-50': '#f7f7f7',
+                    'grey-100': '#eeeeee',
+                    'grey-200': '#e9e9e9',
+                    'grey-300': '#dcdcdc',
+                    'grey-400': '#c4c4c4',
+                    'grey-500': '#8a8a8a',
                     'grey-600': '#757575',
                     'grey-700': '#616161',
                     'grey-800': '#424242',
                     'grey-900': '#212121',
-                    'skin-bordered-background': '#fff',
-                    'skin-bordered-surface': '#fff',
-                    'expansion-panel-text-custom-bg': '#fafafa'
+                    'skin-bordered-background': '#ffffff',
+                    'skin-bordered-surface': '#ffffff',
+                    'expansion-panel-text-custom-bg': '#f7f7f7'
                 },
                 variables: {
                     'code-color': '#ff8000',
@@ -416,8 +422,8 @@ const vuetify = createVuetify({
             dark: {
                 dark: true,
                 colors: {
-                    'primary': '#c67e48',
-                    'primary-darken-1': '#b67443',
+                    'primary': '#58cc02',
+                    'primary-darken-1': '#3f8f02',
                     'on-primary': '#ffffff',
                     'secondary': '#9d9b99',
                     'secondary-darken-1': '#3e3d3c',
@@ -425,36 +431,36 @@ const vuetify = createVuetify({
                     'success': '#4cd964',
                     'success-darken-1': '#40b654',
                     'on-success': '#ffffff',
-                    'info': '#2196f3',
-                    'info-darken-1': '#1e85d7',
+                    'info': '#1cb0f6',
+                    'info-darken-1': '#1899d6',
                     'on-info': '#ffffff',
-                    'warning': '#ff9500',
-                    'warning-darken-1': '#de8201',
+                    'warning': '#ffb84d',
+                    'warning-darken-1': '#e8962e',
                     'on-warning': '#ffffff',
-                    'error': '#ff3b30',
-                    'error-darken-1': '#e1342b',
+                    'error': '#ff6b6b',
+                    'error-darken-1': '#e04848',
                     'on-error': '#ffffff',
                     'teal': '#009688',
-                    'background': '#060504',
-                    'on-background': '#fcf0e3',
-                    'surface': '#1a1a1a',
-                    'on-surface': '#fcf0e3',
-                    'notification-background': '#2e2e2e',
+                    'background': '#131f24',
+                    'on-background': '#eef4f6',
+                    'surface': '#20303a',
+                    'on-surface': '#eef4f6',
+                    'notification-background': '#2e3e48',
                     'on-notification-background': '#fff',
-                    'grey': '#4d4c4b',
-                    'grey-50': '#212121',
-                    'grey-100': '#424242',
-                    'grey-200': '#616161',
-                    'grey-300': '#757575',
-                    'grey-400': '#909090',
-                    'grey-500': '#a2a2a2',
-                    'grey-600': '#b4b4b4',
-                    'grey-700': '#c6c6c6',
-                    'grey-800': '#d8d8d8',
-                    'grey-900': '#eaeaea',
-                    'skin-bordered-background': '#4b3b2d',
-                    'skin-bordered-surface': '#4b3b2d',
-                    'expansion-panel-text-custom-bg': '#503f33'
+                    'grey': '#5d707b',
+                    'grey-50': '#1a2830',
+                    'grey-100': '#2c3e49',
+                    'grey-200': '#3a4f5c',
+                    'grey-300': '#4a6272',
+                    'grey-400': '#5d707b',
+                    'grey-500': '#93a7b1',
+                    'grey-600': '#a8bcc5',
+                    'grey-700': '#c2d0d6',
+                    'grey-800': '#d8e2e7',
+                    'grey-900': '#eef4f6',
+                    'skin-bordered-background': '#20303a',
+                    'skin-bordered-surface': '#20303a',
+                    'expansion-panel-text-custom-bg': '#1a2830'
                 },
                 variables: {
                     'code-color': '#ff8000',
@@ -602,6 +608,9 @@ app.component('FiscalYearStartSelect', FiscalYearStartSelect);
 app.component('ColorSelect', ColorSelect);
 app.component('IconSelect', IconSelect);
 app.component('TwoColumnSelect', TwoColumnSelect);
+app.component('CategoryPickerSelect', CategoryPickerSelect);
+app.component('CustomCategoryWizardDialog', CustomCategoryWizardDialog);
+app.component('EmojiIcon', EmojiIcon);
 app.component('TransactionTagAutoComplete', TransactionTagAutoComplete);
 app.component('ScheduleFrequencySelect', ScheduleFrequencySelect);
 app.component('StepsBar', StepsBar);

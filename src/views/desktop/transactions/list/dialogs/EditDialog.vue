@@ -148,22 +148,13 @@
                                     <v-tooltip :disabled="hasVisibleExpenseCategories" :text="hasVisibleExpenseCategories ? '' : tt('No secondary expense categories are available')">
                                         <template v-slot:activator="{ props }">
                                             <div v-bind="props" class="d-block">
-                                                <two-column-select primary-key-field="id" primary-value-field="id" primary-title-field="name"
-                                                                   primary-icon-field="icon" primary-icon-type-field="iconType" primary-icon-type="category" primary-color-field="color"
-                                                                   primary-hidden-field="hidden" primary-sub-items-field="subCategories"
-                                                                   secondary-key-field="id" secondary-value-field="id" secondary-title-field="name"
-                                                                   secondary-icon-field="icon" secondary-icon-type-field="iconType" secondary-icon-type="category" secondary-color-field="color"
-                                                                   secondary-hidden-field="hidden"
-                                                                   :readonly="mode === TransactionEditPageMode.View"
-                                                                   :disabled="loading || submitting || recognizing || !hasVisibleExpenseCategories"
-                                                                   :enable-filter="true" :filter-placeholder="tt('Find category')" :filter-no-items-text="tt('No available category')"
-                                                                   :show-selection-primary-text="true"
-                                                                   :custom-selection-primary-text="getTransactionPrimaryCategoryName(transaction.expenseCategoryId, allCategories[CategoryType.Expense])"
-                                                                   :custom-selection-secondary-text="getTransactionSecondaryCategoryName(transaction.expenseCategoryId, allCategories[CategoryType.Expense])"
-                                                                   :label="tt('Category')" :placeholder="tt('Category')"
-                                                                   :items="allCategories[CategoryType.Expense] || []"
-                                                                   v-model="transaction.expenseCategoryId">
-                                                </two-column-select>
+                                                <category-picker-select :category-type="CategoryType.Expense"
+                                                                        :readonly="mode === TransactionEditPageMode.View"
+                                                                        :disabled="loading || submitting || recognizing || !hasVisibleExpenseCategories"
+                                                                        :label="tt('Category')"
+                                                                        :items="allCategories[CategoryType.Expense] || []"
+                                                                        v-model="transaction.expenseCategoryId">
+                                                </category-picker-select>
                                             </div>
                                         </template>
                                     </v-tooltip>
@@ -172,22 +163,13 @@
                                     <v-tooltip :disabled="hasVisibleIncomeCategories" :text="hasVisibleIncomeCategories ? '' : tt('No secondary income categories are available')">
                                         <template v-slot:activator="{ props }">
                                             <div v-bind="props" class="d-block">
-                                                <two-column-select primary-key-field="id" primary-value-field="id" primary-title-field="name"
-                                                                   primary-icon-field="icon" primary-icon-type-field="iconType" primary-icon-type="category" primary-color-field="color"
-                                                                   primary-hidden-field="hidden" primary-sub-items-field="subCategories"
-                                                                   secondary-key-field="id" secondary-value-field="id" secondary-title-field="name"
-                                                                   secondary-icon-field="icon" secondary-icon-type-field="iconType" secondary-icon-type="category" secondary-color-field="color"
-                                                                   secondary-hidden-field="hidden"
-                                                                   :readonly="mode === TransactionEditPageMode.View"
-                                                                   :disabled="loading || submitting || recognizing || !hasVisibleIncomeCategories"
-                                                                   :enable-filter="true" :filter-placeholder="tt('Find category')" :filter-no-items-text="tt('No available category')"
-                                                                   :show-selection-primary-text="true"
-                                                                   :custom-selection-primary-text="getTransactionPrimaryCategoryName(transaction.incomeCategoryId, allCategories[CategoryType.Income])"
-                                                                   :custom-selection-secondary-text="getTransactionSecondaryCategoryName(transaction.incomeCategoryId, allCategories[CategoryType.Income])"
-                                                                   :label="tt('Category')" :placeholder="tt('Category')"
-                                                                   :items="allCategories[CategoryType.Income] || []"
-                                                                   v-model="transaction.incomeCategoryId">
-                                                </two-column-select>
+                                                <category-picker-select :category-type="CategoryType.Income"
+                                                                        :readonly="mode === TransactionEditPageMode.View"
+                                                                        :disabled="loading || submitting || recognizing || !hasVisibleIncomeCategories"
+                                                                        :label="tt('Category')"
+                                                                        :items="allCategories[CategoryType.Income] || []"
+                                                                        v-model="transaction.incomeCategoryId">
+                                                </category-picker-select>
                                             </div>
                                         </template>
                                     </v-tooltip>
@@ -196,22 +178,13 @@
                                     <v-tooltip :disabled="hasVisibleTransferCategories" :text="hasVisibleTransferCategories ? '' : tt('No secondary transfer categories are available')">
                                         <template v-slot:activator="{ props }">
                                             <div v-bind="props" class="d-block">
-                                                <two-column-select primary-key-field="id" primary-value-field="id" primary-title-field="name"
-                                                                   primary-icon-field="icon" primary-icon-type-field="iconType" primary-icon-type="category" primary-color-field="color"
-                                                                   primary-hidden-field="hidden" primary-sub-items-field="subCategories"
-                                                                   secondary-key-field="id" secondary-value-field="id" secondary-title-field="name"
-                                                                   secondary-icon-field="icon" secondary-icon-type-field="iconType" secondary-icon-type="category" secondary-color-field="color"
-                                                                   secondary-hidden-field="hidden"
-                                                                   :readonly="mode === TransactionEditPageMode.View"
-                                                                   :disabled="loading || submitting || recognizing || !hasVisibleTransferCategories"
-                                                                   :enable-filter="true" :filter-placeholder="tt('Find category')" :filter-no-items-text="tt('No available category')"
-                                                                   :show-selection-primary-text="true"
-                                                                   :custom-selection-primary-text="getTransactionPrimaryCategoryName(transaction.transferCategoryId, allCategories[CategoryType.Transfer])"
-                                                                   :custom-selection-secondary-text="getTransactionSecondaryCategoryName(transaction.transferCategoryId, allCategories[CategoryType.Transfer])"
-                                                                   :label="tt('Category')" :placeholder="tt('Category')"
-                                                                   :items="allCategories[CategoryType.Transfer] || []"
-                                                                   v-model="transaction.transferCategoryId">
-                                                </two-column-select>
+                                                <category-picker-select :category-type="CategoryType.Transfer"
+                                                                        :readonly="mode === TransactionEditPageMode.View"
+                                                                        :disabled="loading || submitting || recognizing || !hasVisibleTransferCategories"
+                                                                        :label="tt('Category')"
+                                                                        :items="allCategories[CategoryType.Transfer] || []"
+                                                                        v-model="transaction.transferCategoryId">
+                                                </category-picker-select>
                                             </div>
                                         </template>
                                     </v-tooltip>
@@ -546,10 +519,6 @@ import {
     getCurrentUnixTime
 } from '@/lib/datetime.ts';
 import { generateRandomUUID } from '@/lib/misc.ts';
-import {
-    getTransactionPrimaryCategoryName,
-    getTransactionSecondaryCategoryName
-} from '@/lib/category.ts';
 import { type SetTransactionOptions } from '@/lib/transaction.ts';
 import {
     isTransactionFromAITextRecognitionEnabled,
