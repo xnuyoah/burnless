@@ -1,4 +1,4 @@
-# ezBookkeeping
+# burnless
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/mayswind/ezbookkeeping/blob/master/LICENSE)
 [![Latest Release](https://img.shields.io/github/release/mayswind/ezbookkeeping.svg?style=flat)](https://github.com/mayswind/ezbookkeeping/releases)
 [![Latest Build](https://img.shields.io/github/actions/workflow/status/mayswind/ezbookkeeping/build-snapshot.yml?branch=main)](https://github.com/mayswind/ezbookkeeping/actions)
@@ -10,9 +10,9 @@
 [![Trending](https://trendshift.io/api/badge/repositories/12917)](https://trendshift.io/repositories/12917)
 
 ## 简介
-ezBookkeeping 是一款开源、强大、易于使用的自托管个人记账应用。它可以帮你记录日常收支、从各种来源导入数据，并快速搜索和筛选账单。你可以使用内置图表分析历史数据，或按自定义维度进行查询，更好地了解消费习惯和财务趋势。ezBookkeeping 部署简单，一条 Docker 命令即可启动。它注重资源效率，可以在家庭服务器、NAS 和树莓派等设备上流畅运行。
+burnless 是一款开源、强大、易于使用的自托管个人记账应用。它可以帮你记录日常收支、从各种来源导入数据，并快速搜索和筛选账单。你可以使用内置图表分析历史数据，或按自定义维度进行查询，更好地了解消费习惯和财务趋势。burnless 部署简单，一条 Docker 命令即可启动。它注重资源效率，可以在家庭服务器、NAS 和树莓派等设备上流畅运行。
 
-ezBookkeeping 为移动端和桌面端提供了专门优化的界面，并支持 PWA（渐进式 Web 应用），你可以[将其添加到手机主屏幕](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/add_to_home_screen.gif)，像原生应用一样使用。
+burnless 为移动端和桌面端提供了专门优化的界面，并支持 PWA（渐进式 Web 应用），你可以[将其添加到手机主屏幕](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/add_to_home_screen.gif)，像原生应用一样使用。
 
 在线演示：[https://ezbookkeeping-demo.mayswind.net](https://ezbookkeeping-demo.mayswind.net)
 
@@ -60,10 +60,10 @@ ezBookkeeping 为移动端和桌面端提供了专门优化的界面，并支持
 
 ## 截图
 ### 桌面版
-[![ezBookkeeping](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/desktop/en.png)](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/desktop/en.png)
+[![burnless](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/desktop/en.png)](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/desktop/en.png)
 
 ### 移动版
-[![ezBookkeeping](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/en.png)](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/en.png)
+[![burnless](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/en.png)](https://raw.githubusercontent.com/wiki/mayswind/ezbookkeeping/img/mobile/en.png)
 
 ## 安装
 ### 使用 Docker 运行
@@ -90,7 +90,7 @@ ezBookkeeping 为移动端和桌面端提供了专门优化的界面，并支持
 
     > .\ezbookkeeping.exe server run
 
-ezBookkeeping 默认监听 8080 端口，然后访问 `http://{你的主机地址}:8080/` 即可。
+burnless 默认监听 8080 端口，然后访问 `http://{你的主机地址}:8080/` 即可。
 
 ### 源码构建
 请确保已安装 [Golang](https://golang.org/)、[GCC](https://gcc.gnu.org/)、[Node.js](https://nodejs.org/) 和 [NPM](https://www.npmjs.com/)。然后下载源代码，按以下步骤操作：
@@ -129,7 +129,7 @@ ezBookkeeping 默认监听 8080 端口，然后访问 `http://{你的主机地�
 你可以在[贡献者图谱](https://github.com/mayswind/ezbookkeeping/graphs/contributors)上查看现有贡献者。
 
 ## 翻译
-帮助让 ezBookkeeping 服务于全球用户。我们欢迎改进现有翻译或添加新翻译。如果你想贡献翻译，请参阅[翻译指南](https://ezbookkeeping.mayswind.net/translating)。
+帮助让 burnless 服务于全球用户。我们欢迎改进现有翻译或添加新翻译。如果你想贡献翻译，请参阅[翻译指南](https://ezbookkeeping.mayswind.net/translating)。
 
 当前可用翻译：
 
