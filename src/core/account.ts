@@ -1,5 +1,7 @@
 import { type TypeAndName, type TypeAndDisplayName, itemAndIndex } from './base.ts';
 
+import { resolveSystemAccountIconId } from '@/consts/icon.ts';
+
 export class AccountType implements TypeAndName {
     private static readonly allInstances: AccountType[] = [];
 
@@ -38,6 +40,37 @@ export class AccountCategory implements TypeAndName {
     public static readonly InvestmentAccount = new AccountCategory(7, 9, 'Investment Account', true, false, '1000000163');
 
     public static readonly Default = AccountCategory.Cash;
+
+    // Legacy default account icon ids (Line Awesome era) per account category
+    // type. Used to detect whether a stored icon is still the category default
+    // after the switch to Noto Emoji icons.
+    public static readonly LegacyDefaultAccountIconIds: Record<number, string> = {
+        [AccountCategory.Cash.type]: '1',
+        [AccountCategory.CheckingAccount.type]: '100',
+        [AccountCategory.SavingsAccount.type]: '100',
+        [AccountCategory.CreditCard.type]: '100',
+        [AccountCategory.VirtualAccount.type]: '500',
+        [AccountCategory.DebtAccount.type]: '600',
+        [AccountCategory.Receivables.type]: '700',
+        [AccountCategory.CertificateOfDeposit.type]: '110',
+        [AccountCategory.InvestmentAccount.type]: '800'
+    };
+
+    // Returns true when the icon id is the category's current default icon or
+    // its legacy default icon (raw or normalized to the emoji numeric id).
+    public static isDefaultAccountIcon(category: AccountCategory, iconId: string): boolean {
+        if (iconId === category.defaultAccountIconId) {
+            return true;
+        }
+
+        const legacyIconId = AccountCategory.LegacyDefaultAccountIconIds[category.type];
+
+        if (legacyIconId && (iconId === legacyIconId || iconId === resolveSystemAccountIconId(legacyIconId))) {
+            return true;
+        }
+
+        return false;
+    }
 
     public readonly type: number;
     public readonly defaultDisplayOrder: number;

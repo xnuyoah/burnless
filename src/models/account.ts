@@ -4,6 +4,7 @@ import { IconType } from '@/core/icon.ts';
 import { AccountType, AccountCategory } from '@/core/account.ts';
 import { ACCOUNT_CURRENCY_NOT_SET_VALUE } from '@/consts/currency.ts';
 import { DEFAULT_ACCOUNT_COLOR } from '@/consts/color.ts';
+import { resolveSystemAccountIconId } from '@/consts/icon.ts';
 
 export class Account implements AccountInfoResponse {
     public id: string;
@@ -279,7 +280,7 @@ export class Account implements AccountInfoResponse {
 
         for (const category of allCategories) {
             if (category.type === oldCategory) {
-                if (this.icon !== category.defaultAccountIconId) {
+                if (!AccountCategory.isDefaultAccountIcon(category, this.icon)) {
                     return;
                 } else {
                     break;
@@ -594,7 +595,7 @@ export class Account implements AccountInfoResponse {
             accountResponse.parentId,
             accountResponse.category,
             accountResponse.type,
-            accountResponse.icon,
+            accountResponse.iconType === IconType.System ? resolveSystemAccountIconId(accountResponse.icon) : accountResponse.icon,
             accountResponse.iconType,
             accountResponse.color,
             accountResponse.currency,

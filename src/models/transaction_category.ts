@@ -2,7 +2,7 @@ import { entries } from '@/core/base.ts';
 import type { ColorValue } from '@/core/color.ts';
 import { IconType } from '@/core/icon.ts';
 import { CategoryType } from '@/core/category.ts';
-import { DEFAULT_CATEGORY_ICON_ID } from '@/consts/icon.ts';
+import { DEFAULT_CATEGORY_ICON_ID, resolveSystemCategoryIconId } from '@/consts/icon.ts';
 import { DEFAULT_CATEGORY_COLOR } from '@/consts/color.ts';
 
 export class TransactionCategory implements TransactionCategoryInfoResponse {
@@ -133,7 +133,7 @@ export class TransactionCategory implements TransactionCategoryInfoResponse {
             categoryResponse.name,
             categoryResponse.parentId,
             categoryResponse.type,
-            categoryResponse.icon,
+            categoryResponse.iconType === IconType.System ? resolveSystemCategoryIconId(categoryResponse.icon) : categoryResponse.icon,
             categoryResponse.iconType,
             categoryResponse.color,
             categoryResponse.comment,

@@ -1,5 +1,7 @@
 import type { SystemIconInfo } from '@/core/icon.ts';
 
+import { emojiSymbolToIconId, isEmojiIconId } from '@/lib/emojiSprite.ts';
+
 // The default account icon is the Noto Color Emoji cash icon (💵).
 export const DEFAULT_ACCOUNT_ICON_ID = '1000000190';
 
@@ -928,7 +930,7 @@ export const LEGACY_CATEGORY_ICON_ID_TO_EMOJI_SYMBOL: Record<string, string> = {
     '554': 'n3-erji',
     '555': 'ne2-youxi',
     '560': 'ne2-youxi',
-    '561': 'ne2-youxi',
+    '561': 'ne-other',
     '562': 'ne2-youxi',
     '563': 'ne2-youxi',
     '564': 'ne2-youxi',
@@ -1060,3 +1062,28 @@ export const LEGACY_CATEGORY_ICON_ID_TO_EMOJI_SYMBOL: Record<string, string> = {
     '9100': 'ne2-ruanjian',
     '9101': 'ne2-ruanjian'
 };
+
+// Normalizes a persisted system icon id to the current emoji numeric id.
+// Legacy Line Awesome ids are mapped through LEGACY_*_ICON_ID_TO_EMOJI_SYMBOL;
+// ids that are already emoji ids or unknown values pass through unchanged.
+function resolveLegacyIconId(iconId: string, legacyIconIdToEmojiSymbol: Record<string, string>): string {
+    if (isEmojiIconId(iconId)) {
+        return iconId;
+    }
+
+    const symbolId = legacyIconIdToEmojiSymbol[iconId];
+
+    if (typeof symbolId === 'string') {
+        return emojiSymbolToIconId(symbolId);
+    }
+
+    return iconId;
+}
+
+export function resolveSystemAccountIconId(iconId: string): string {
+    return resolveLegacyIconId(iconId, LEGACY_ACCOUNT_ICON_ID_TO_EMOJI_SYMBOL);
+}
+
+export function resolveSystemCategoryIconId(iconId: string): string {
+    return resolveLegacyIconId(iconId, LEGACY_CATEGORY_ICON_ID_TO_EMOJI_SYMBOL);
+}
