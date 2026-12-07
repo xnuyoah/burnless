@@ -83,6 +83,30 @@ export function useDirectionACategoryPickerBase(props: DirectionACategoryPickerP
         return null;
     }
 
+    // Finds the primary owning the selected sub-category across all items,
+    // including hidden categories. Transactions may still reference categories
+    // that were hidden later, and the selection display must resolve them,
+    // like getTransactionPrimaryCategoryName does.
+    function getPrimaryCategoryOfSubIncludingHidden(subCategoryId: string | undefined | null): TransactionCategory | null {
+        if (!subCategoryId || !props.items) {
+            return null;
+        }
+
+        for (const primary of props.items) {
+            if (!primary.subCategories) {
+                continue;
+            }
+
+            for (const subCategory of primary.subCategories) {
+                if (subCategory.id === subCategoryId) {
+                    return primary;
+                }
+            }
+        }
+
+        return null;
+    }
+
     const activePrimaryId = ref<string>('');
 
     const activePrimaryCategory = computed<TransactionCategory | null>(() => {
@@ -117,12 +141,12 @@ export function useDirectionACategoryPickerBase(props: DirectionACategoryPickerP
     });
 
     const selectedPrimaryCategoryName = computed<string>(() => {
-        const primary = getPrimaryCategoryOfSub(props.modelValue);
+        const primary = getPrimaryCategoryOfSubIncludingHidden(props.modelValue);
         return primary ? primary.name : '';
     });
 
     const selectedSubCategoryName = computed<string>(() => {
-        const primary = getPrimaryCategoryOfSub(props.modelValue);
+        const primary = getPrimaryCategoryOfSubIncludingHidden(props.modelValue);
 
         if (!primary || !primary.subCategories) {
             return '';
