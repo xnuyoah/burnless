@@ -494,12 +494,12 @@ export const DIRECTION_A_INCOME_CATEGORIES: DirectionACategory[] = [
         "key": "invest",
         "name": "投资理财",
         "color": "009688",
-        "icon": "n3-touzhi",
+        "icon": "n3-gupiao2",
         "subCategories": [
             {
                 "key": "touzi2",
                 "name": "投资",
-                "icon": "n3-touzi"
+                "icon": "n3-gupiao2"
             },
             {
                 "key": "gupiao3",

@@ -1,3 +1,5 @@
+@use '../direction-a-tokens';
+@use '../direction-a-components';
 @use './variable';
 @use './override/vuetify';
 @use './override/vue-datepicker';

@@ -1,0 +1,216 @@
+// Direction A shared component styles: category picker tiles, emoji tiles, press buttons.
+// Used by both desktop and mobile pickers.
+
+.direction-a-category-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.direction-a-primary-strip {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.direction-a-primary-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.direction-a-primary-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 6px 6px;
+    border-radius: 13px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    flex: none;
+    width: 60px;
+    transition: 0.13s;
+    background: var(--ebk-direction-a-bg-2);
+    font-family: inherit;
+}
+
+.direction-a-primary-tile:active {
+    transform: scale(0.94);
+}
+
+.direction-a-primary-tile.on {
+    border-color: var(--ebk-direction-a-green);
+    background: var(--ebk-direction-a-green-soft);
+}
+
+.direction-a-primary-tile.on .direction-a-tile-name {
+    color: var(--ebk-direction-a-green-ink);
+}
+
+.direction-a-tile-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--ebk-direction-a-emoji-tile-bg);
+    overflow: hidden;
+}
+
+.direction-a-tile-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke: none;
+    fill: none;
+}
+
+.direction-a-tile-name {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ebk-direction-a-muted);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.direction-a-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+.direction-a-secondary-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 2px 7px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.12s;
+    background: var(--ebk-direction-a-card);
+    font-family: inherit;
+}
+
+.direction-a-secondary-tile:active {
+    transform: scale(0.93);
+}
+
+.direction-a-secondary-tile.on {
+    border-color: var(--ebk-direction-a-green);
+    background: var(--ebk-direction-a-green-soft);
+}
+
+.direction-a-secondary-tile.on .direction-a-tile-name {
+    color: var(--ebk-direction-a-green-ink);
+}
+
+.direction-a-secondary-tile.on .direction-a-tile-icon {
+    background: var(--ebk-direction-a-card);
+}
+
+.v-theme--dark .direction-a-secondary-tile.on .direction-a-tile-icon {
+    background: #2c3542;
+}
+
+.direction-a-secondary-tile .direction-a-tile-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: var(--ebk-direction-a-bg-2);
+    overflow: hidden;
+}
+
+.direction-a-secondary-tile .direction-a-tile-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: none;
+    fill: none;
+}
+
+.direction-a-secondary-tile .direction-a-tile-name {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--ebk-direction-a-muted);
+    text-align: center;
+    line-height: 1.15;
+}
+
+// Press-button (Duolingo-style bottom shadow)
+.direction-a-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 8px 15px;
+    border-radius: var(--ebk-direction-a-radius-s);
+    transition: 0.13s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.direction-a-btn-primary {
+    background: var(--ebk-direction-a-green);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--ebk-direction-a-green-deep);
+}
+
+.direction-a-btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ebk-direction-a-green-deep);
+}
+
+.direction-a-btn-ghost {
+    background: var(--ebk-direction-a-card);
+    border: 2px solid var(--ebk-direction-a-line-2);
+    color: var(--ebk-direction-a-fg);
+    box-shadow: 0 3px 0 var(--ebk-direction-a-line-2);
+}
+
+.direction-a-btn-ghost:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ebk-direction-a-line-2);
+}
+
+.direction-a-btn-blue {
+    background: var(--ebk-direction-a-blue);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--ebk-direction-a-blue-deep);
+}
+
+.direction-a-btn-blue:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--ebk-direction-a-blue-deep);
+}
+
+// Custom category add tile (dashed border)
+.direction-a-primary-tile-add {
+    border-style: dashed;
+    border-color: var(--ebk-direction-a-line-2);
+}
+
+.direction-a-primary-tile-add .direction-a-tile-name {
+    color: var(--ebk-direction-a-green-ink);
+}
+
+.direction-a-primary-tile-add .direction-a-tile-icon {
+    background: var(--ebk-direction-a-green-soft);
+}
+
+.direction-a-primary-tile-add .direction-a-tile-icon svg {
+    stroke: var(--ebk-direction-a-green);
+    fill: none;
+    color: var(--ebk-direction-a-green);
+}
