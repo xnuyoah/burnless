@@ -6,6 +6,7 @@ import type { CommonIconItemType } from '@/core/icon.ts';
 import type { ColorStyleValue, ColorValue } from '@/core/color.ts';
 import { ALL_ACCOUNT_ICONS, DEFAULT_ACCOUNT_ICON, ALL_CATEGORY_ICONS, DEFAULT_CATEGORY_ICON } from '@/consts/icon.ts';
 import { DEFAULT_ICON_COLOR, DEFAULT_ACCOUNT_COLOR, DEFAULT_CATEGORY_COLOR, DEFAULT_COLOR_STYLE_VARIABLE } from '@/consts/color.ts';
+import { ensureEmojiSprite, isEmojiIconId } from '@/lib/emojiSprite.ts';
 
 import { isNumber } from '@/lib/common.ts';
 
@@ -76,6 +77,28 @@ export function useItemIconBase(props: CommonIconProps) {
 
         return iconInfo.icon;
     }
+
+    const isEmojiIcon = computed<boolean>(() => {
+        if (props.iconType !== 'category') {
+            return false;
+        }
+
+        return isEmojiIconId(props.iconId);
+    });
+
+    const emojiSymbolId = computed<string>(() => {
+        if (!isEmojiIcon.value) {
+            return '';
+        }
+
+        return `#${props.iconId}`;
+    });
+
+    watch(isEmojiIcon, (value) => {
+        if (value) {
+            ensureEmojiSprite();
+        }
+    }, { immediate: true });
 
     function getAccountIconStyle(color?: ColorValue, defaultColor?: ColorStyleValue, additionalColorAttr?: string): Record<IconItemStyleName, IconItemStyleValue> {
         let displayColor: ColorStyleValue | undefined = defaultColor;
@@ -152,6 +175,8 @@ export function useItemIconBase(props: CommonIconProps) {
     return {
         style,
         customIconUrl,
+        isEmojiIcon,
+        emojiSymbolId,
         getAccountIcon,
         getCategoryIcon
     }

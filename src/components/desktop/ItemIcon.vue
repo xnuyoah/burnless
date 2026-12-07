@@ -2,6 +2,11 @@
     <div class="item-img-icon-container" :class="classes" :style="style" v-if="!hiddenStatus && customIconUrl">
         <img class="item-img-icon" :src="customIconUrl" />
     </div>
+    <span class="item-emoji-icon" :style="style" v-else-if="!hiddenStatus && isEmojiIcon">
+        <svg class="item-emoji-svg" viewBox="0 0 128 128" aria-hidden="true">
+            <use :href="emojiSymbolId"></use>
+        </svg>
+    </span>
     <i class="item-icon" :class="classes" :style="style" v-else-if="!hiddenStatus && !customIconUrl"></i>
     <v-badge class="right-bottom-icon" color="secondary" offset-y="4"
              :aria-label="tt('Hidden')"
@@ -10,6 +15,11 @@
         <div class="item-img-icon-container" :class="classes" :style="style" v-if="customIconUrl">
             <img class="item-img-icon" :src="customIconUrl" />
         </div>
+        <span class="item-emoji-icon" :style="style" v-else-if="isEmojiIcon">
+            <svg class="item-emoji-svg" viewBox="0 0 128 128" aria-hidden="true">
+                <use :href="emojiSymbolId"></use>
+            </svg>
+        </span>
         <i class="item-icon" :class="classes" :style="style" v-else-if="!customIconUrl"></i>
     </v-badge>
 </template>
@@ -34,7 +44,7 @@ interface DesktopItemIconProps extends CommonIconProps {
 const props = defineProps<DesktopItemIconProps>();
 
 const { tt, getCurrentLanguageTextDirection } = useI18n();
-const { style, customIconUrl, getAccountIcon, getCategoryIcon } = useItemIconBase(props);
+const { style, customIconUrl, isEmojiIcon, emojiSymbolId, getAccountIcon, getCategoryIcon } = useItemIconBase(props);
 
 const textDirection = computed<TextDirection>(() => getCurrentLanguageTextDirection());
 
@@ -68,6 +78,22 @@ const classes = computed<string>(() => {
 
 .item-icon {
     font-size: var(--ebk-icon-font-size);
+}
+
+.item-emoji-icon {
+    display: inline-flex;
+    vertical-align: middle;
+    width: var(--ebk-icon-font-size);
+    height: var(--ebk-icon-font-size);
+    line-height: 1;
+}
+
+.item-emoji-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    stroke: none;
+    fill: none;
 }
 
 .item-img-icon {

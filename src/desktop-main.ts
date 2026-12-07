@@ -87,6 +87,7 @@ import router from '@/router/desktop.ts';
 
 import { DecimalSeparator, DigitGroupingSymbol } from '@/core/numeral.ts';
 import { getI18nOptions, getRtlLocales } from '@/locales/helpers.ts';
+import { ensureEmojiSprite } from '@/lib/emojiSprite.ts';
 
 import PinCodeInput from '@/components/common/PinCodeInput.vue';
 import MapView from '@/components/common/MapView.vue';
@@ -151,6 +152,8 @@ import App from './DesktopApp.vue';
 const app = createApp(App);
 const pinia = createPinia();
 const i18n = createI18n(getI18nOptions()) as I18n<Record<string, unknown>, Record<string, unknown>, Record<string, unknown>, string, false>;
+
+ensureEmojiSprite();
 const vuetify = createVuetify({
     components: {
         VAlert,
