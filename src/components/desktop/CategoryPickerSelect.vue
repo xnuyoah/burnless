@@ -214,8 +214,6 @@ function onMenuStateChanged(state: boolean): void {
 <style>
 .direction-a-category-picker-menu {
     max-height: inherit !important;
-    max-width: 420px;
-    min-width: 340px;
 }
 
 .direction-a-category-picker-menu > .v-list {

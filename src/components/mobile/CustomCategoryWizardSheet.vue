@@ -242,7 +242,7 @@ function onSheetClosed(): void {
 
 <style>
 .direction-a-custom-category-wizard-sheet .direction-a-wizard-pane {
-    max-height: 420px;
+    max-height: min(420px, calc(92vh - 130px));
     padding-bottom: calc(var(--f7-safe-area-bottom) + 16px);
 }
 

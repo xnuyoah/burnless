@@ -6,10 +6,13 @@ import {
     DIRECTION_A_TRANSFER_CATEGORIES
 } from '@/consts/categoryDirectionA.ts';
 
+import { emojiSymbolToIconId } from '@/consts/emojiIconIds.ts';
+
 // Default (preset) categories use the Direction A two-level taxonomy.
 // Each preset name is an i18n key suffix resolved as `category.da_<type>_<key>`
-// in locales/helpers.ts `getAllTransactionDefaultCategories`, and each icon id
-// is a Noto Color Emoji symbol id resolved by lib/emojiSprite.ts.
+// in locales/helpers.ts `getAllTransactionDefaultCategories`. Emoji icons are
+// encoded as numeric ids (see consts/emojiIconIds.ts) because the backend
+// stores the icon as int64.
 function directionACategoriesToPresetCategories(categories: DirectionACategory[], keyPrefix: string): PresetCategory[] {
     const ret: PresetCategory[] = [];
 
@@ -19,14 +22,14 @@ function directionACategoriesToPresetCategories(categories: DirectionACategory[]
         for (const subCategory of category.subCategories) {
             subCategories.push({
                 name: keyPrefix + subCategory.key,
-                categoryIconId: subCategory.icon,
+                categoryIconId: emojiSymbolToIconId(subCategory.icon),
                 color: category.color
             });
         }
 
         ret.push({
             name: keyPrefix + category.key,
-            categoryIconId: category.icon,
+            categoryIconId: emojiSymbolToIconId(category.icon),
             color: category.color,
             subCategories: subCategories
         });

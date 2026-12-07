@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-import { ensureEmojiSprite } from '@/lib/emojiSprite.ts';
+import { emojiIconIdToSymbolId, ensureEmojiSprite } from '@/lib/emojiSprite.ts';
 
 const props = defineProps<{
     iconId: string;
@@ -16,7 +16,7 @@ const props = defineProps<{
 
 ensureEmojiSprite();
 
-const symbolHref = computed<string>(() => `#${props.iconId}`);
+const symbolHref = computed<string>(() => `#${emojiIconIdToSymbolId(props.iconId)}`);
 
 const iconStyle = computed<Record<string, string>>(() => {
     const style: Record<string, string> = {};

@@ -9,6 +9,7 @@ import { TransactionCategory } from '@/models/transaction_category.ts';
 import { IconType } from '@/core/icon.ts';
 
 import { generateRandomUUID } from '@/lib/misc.ts';
+import { emojiSymbolToIconId } from '@/consts/emojiIconIds.ts';
 
 export interface DirectionACategoryPickerProps {
     modelValue: string;
@@ -178,12 +179,14 @@ export function useDirectionACategoryPickerBase(props: DirectionACategoryPickerP
 type TransactionCategoriesStore = ReturnType<typeof useTransactionCategoriesStore>;
 
 // Creates a custom primary category together with its sub-categories.
+// Emoji symbol ids in the draft are encoded as numeric icon ids here because
+// the backend stores the icon as int64 (see consts/emojiIconIds.ts).
 // Resolves with the created primary category (sub-categories filled in).
 export async function createCustomCategoryWithSubCategories(transactionCategoriesStore: TransactionCategoriesStore, categoryType: CategoryType, draft: DraftCustomCategory): Promise<TransactionCategory> {
     const primaryCategory = TransactionCategory.createNewCategory(categoryType, '0');
 
     primaryCategory.name = draft.name;
-    primaryCategory.icon = draft.icon;
+    primaryCategory.icon = emojiSymbolToIconId(draft.icon);
     primaryCategory.iconType = IconType.System;
     primaryCategory.color = draft.color;
 
@@ -199,7 +202,7 @@ export async function createCustomCategoryWithSubCategories(transactionCategorie
         const subCategory = TransactionCategory.createNewCategory(categoryType, savedPrimary.id);
 
         subCategory.name = draftSubCategory.name;
-        subCategory.icon = draftSubCategory.icon;
+        subCategory.icon = emojiSymbolToIconId(draftSubCategory.icon);
         subCategory.iconType = IconType.System;
         subCategory.color = draft.color;
 
