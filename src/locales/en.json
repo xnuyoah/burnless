@@ -3059,5 +3059,21 @@
     "Parameter Invalid": "Parameter Invalid",
     "Numeric Overflow": "Numeric Overflow",
     "Invalid date range": "Invalid date range",
-    "Click to close": "Click to close"
+    "Click to close": "Click to close",
+    "Custom Category": "Custom Category",
+    "Create Custom Category": "Create Custom Category",
+    "Pick Icon for Sub-category": "Pick Icon for Sub-category",
+    "Category Info": "Category Info",
+    "Add Sub-categories": "Add Sub-categories",
+    "Use Selected Icon": "Use Selected Icon",
+    "Category icon library": "Noto Color Emoji library",
+    "Search icons": "Search icons",
+    "Unnamed Category": "Unnamed Category",
+    "Unnamed": "Unnamed",
+    "Next: Add Sub-categories": "Next: Add Sub-categories",
+    "Sub-categories can also pick icons from the emoji library. Keep at least 1 and at most 8 sub-categories.": "Sub-categories can also pick icons from the emoji library. Keep at least 1 and at most 8 sub-categories.",
+    "Sub-category name": "Sub-category name",
+    "Add one more sub-category": "Add one more sub-category",
+    "Create Category": "Create Category",
+    "No matching icons": "No matching icons"
 }

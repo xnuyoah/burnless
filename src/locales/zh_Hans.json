@@ -3059,5 +3059,21 @@
     "Parameter Invalid": "参数错误",
     "Numeric Overflow": "数值溢出",
     "Invalid date range": "无效的日期范围",
-    "Click to close": "点击关闭"
+    "Click to close": "点击关闭",
+    "Custom Category": "自定义",
+    "Create Custom Category": "新建一级分类",
+    "Pick Icon for Sub-category": "为子分类选图标",
+    "Category Info": "分类信息",
+    "Add Sub-categories": "添加子分类",
+    "Use Selected Icon": "选好图标",
+    "Category icon library": "Noto Color Emoji 图库",
+    "Search icons": "搜索图标",
+    "Unnamed Category": "未命名分类",
+    "Unnamed": "未命名",
+    "Next: Add Sub-categories": "下一步 · 添加子分类",
+    "Sub-categories can also pick icons from the emoji library. Keep at least 1 and at most 8 sub-categories.": "子分类同样可以从 Emoji 图库选图标。至少保留 1 个子分类，最多 8 个。",
+    "Sub-category name": "子分类名称",
+    "Add one more sub-category": "再添加一个子分类",
+    "Create Category": "创建分类",
+    "No matching icons": "没有匹配的图标"
 }
