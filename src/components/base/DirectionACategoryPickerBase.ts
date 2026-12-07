@@ -6,10 +6,11 @@ import { useTransactionCategoriesStore } from '@/stores/transactionCategory.ts';
 import type { CategoryType } from '@/core/category.ts';
 
 import { TransactionCategory } from '@/models/transaction_category.ts';
+import type { TransactionCategoryCreateRequest, TransactionCategoryCreateWithSubCategories } from '@/models/transaction_category.ts';
 import { IconType } from '@/core/icon.ts';
 
-import { generateRandomUUID } from '@/lib/misc.ts';
 import { emojiSymbolToIconId } from '@/consts/emojiIconIds.ts';
+import { isEmojiIconId } from '@/lib/emojiSprite.ts';
 
 export interface DirectionACategoryPickerProps {
     modelValue: string;
@@ -178,42 +179,53 @@ export function useDirectionACategoryPickerBase(props: DirectionACategoryPickerP
 
 type TransactionCategoriesStore = ReturnType<typeof useTransactionCategoriesStore>;
 
-// Creates a custom primary category together with its sub-categories.
+// Emoji icons only exist for system icons. Categories with uploaded custom
+// icons (iconType = IconType.UserCustom) must be rendered through ItemIcon
+// with icon-type="user-custom" so the uploaded image is shown.
+export function isEmojiCategoryIcon(category: TransactionCategory): boolean {
+    return category.iconType === IconType.System && isEmojiIconId(category.icon);
+}
+
+// Creates a custom primary category together with its sub-categories through
+// the batch endpoint so the backend saves the whole tree in one transaction.
 // Emoji symbol ids in the draft are encoded as numeric icon ids here because
 // the backend stores the icon as int64 (see consts/emojiIconIds.ts).
 // Resolves with the created primary category (sub-categories filled in).
 export async function createCustomCategoryWithSubCategories(transactionCategoriesStore: TransactionCategoriesStore, categoryType: CategoryType, draft: DraftCustomCategory): Promise<TransactionCategory> {
-    const primaryCategory = TransactionCategory.createNewCategory(categoryType, '0');
+    const subCategories: TransactionCategoryCreateRequest[] = draft.subCategories.map(draftSubCategory => ({
+        name: draftSubCategory.name,
+        type: categoryType,
+        parentId: '0',
+        icon: emojiSymbolToIconId(draftSubCategory.icon),
+        iconType: IconType.System,
+        color: draft.color,
+        comment: '',
+        clientSessionId: ''
+    }));
 
-    primaryCategory.name = draft.name;
-    primaryCategory.icon = emojiSymbolToIconId(draft.icon);
-    primaryCategory.iconType = IconType.System;
-    primaryCategory.color = draft.color;
+    const submitCategory: TransactionCategoryCreateWithSubCategories = {
+        name: draft.name,
+        type: categoryType,
+        icon: emojiSymbolToIconId(draft.icon),
+        iconType: IconType.System,
+        color: draft.color,
+        subCategories: subCategories
+    };
 
-    const savedPrimary = await transactionCategoriesStore.saveCategory({
-        category: primaryCategory,
-        isEdit: false,
-        clientSessionId: generateRandomUUID()
+    const createdCategories = await transactionCategoriesStore.addCategories({
+        categories: [submitCategory]
     });
 
-    const savedSubCategories: TransactionCategory[] = [];
+    const createdPrimaries = createdCategories[categoryType] ?? [];
+    const primaryCategory = createdPrimaries.find(category => category.name === draft.name) ?? createdPrimaries[0];
 
-    for (const draftSubCategory of draft.subCategories) {
-        const subCategory = TransactionCategory.createNewCategory(categoryType, savedPrimary.id);
-
-        subCategory.name = draftSubCategory.name;
-        subCategory.icon = emojiSymbolToIconId(draftSubCategory.icon);
-        subCategory.iconType = IconType.System;
-        subCategory.color = draft.color;
-
-        savedSubCategories.push(await transactionCategoriesStore.saveCategory({
-            category: subCategory,
-            isEdit: false,
-            clientSessionId: generateRandomUUID()
-        }));
+    if (!primaryCategory) {
+        throw { message: 'Unable to add category' };
     }
 
-    savedPrimary.subCategories = savedSubCategories;
+    // addCategories only marks the category list invalid; reload it so that
+    // pickers show the new category as soon as `created` is emitted.
+    await transactionCategoriesStore.loadAllCategories({ force: false });
 
-    return savedPrimary;
+    return primaryCategory;
 }

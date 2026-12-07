@@ -15,7 +15,7 @@
         <template #selection>
             <div class="d-flex align-center text-truncate cursor-pointer">
                 <ItemIcon class="me-2" size="21.5px"
-                          icon-type="category"
+                          :icon-type="getCategoryIconType(selectedSubCategory.iconType)"
                           :icon-id="selectedSubCategory ? selectedSubCategory.icon : ''"
                           :color="selectedSubCategory ? selectedSubCategory.color : undefined"
                           v-if="selectedSubCategory" />
@@ -41,8 +41,8 @@
                             v-for="primary in visiblePrimaryCategories"
                             @click="onPrimaryClicked(primary)">
                         <span class="direction-a-tile-icon">
-                            <EmojiIcon :icon-id="primary.icon" v-if="isEmojiIconId(primary.icon)"></EmojiIcon>
-                            <ItemIcon icon-type="category" :icon-id="primary.icon" size="21px" v-else></ItemIcon>
+                            <EmojiIcon :icon-id="primary.icon" v-if="isEmojiCategoryIcon(primary)"></EmojiIcon>
+                            <ItemIcon :icon-type="getCategoryIconType(primary.iconType)" :icon-id="primary.icon" size="21px" v-else></ItemIcon>
                         </span>
                         <span class="direction-a-tile-name">{{ primary.name }}</span>
                     </button>
@@ -68,8 +68,8 @@
                             v-for="subCategory in visibleSubCategories"
                             @click="onSubCategoryClicked(subCategory)">
                         <span class="direction-a-tile-icon">
-                            <EmojiIcon :icon-id="subCategory.icon" v-if="isEmojiIconId(subCategory.icon)"></EmojiIcon>
-                            <ItemIcon icon-type="category" :icon-id="subCategory.icon" size="22px" v-else></ItemIcon>
+                            <EmojiIcon :icon-id="subCategory.icon" v-if="isEmojiCategoryIcon(subCategory)"></EmojiIcon>
+                            <ItemIcon :icon-type="getCategoryIconType(subCategory.iconType)" :icon-id="subCategory.icon" size="22px" v-else></ItemIcon>
                         </span>
                         <span class="direction-a-tile-name">{{ subCategory.name }}</span>
                     </button>
@@ -89,12 +89,12 @@
 import { ref, computed } from 'vue';
 
 import { useI18n } from '@/locales/helpers.ts';
-import { useDirectionACategoryPickerBase } from '@/components/base/DirectionACategoryPickerBase.ts';
+import { useDirectionACategoryPickerBase, isEmojiCategoryIcon } from '@/components/base/DirectionACategoryPickerBase.ts';
 
 import type { CategoryType } from '@/core/category.ts';
 import { TransactionCategory } from '@/models/transaction_category.ts';
 
-import { isEmojiIconId } from '@/lib/emojiSprite.ts';
+import { getCategoryIconType } from '@/lib/icon.ts';
 import type { ComponentDensity, InputVariant } from '@/lib/ui/desktop.ts';
 
 import EmojiIcon from '@/components/base/EmojiIcon.vue';

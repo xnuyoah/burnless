@@ -110,7 +110,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 
 import { useI18n } from '@/locales/helpers.ts';
 import { useCustomCategoryWizard, CUSTOM_CATEGORY_MAX_SUB_CATEGORIES } from '@/components/base/CustomCategoryWizardBase.ts';
@@ -175,10 +175,13 @@ const showState = computed<boolean>({
     get: () => props.modelValue,
     set: (value) => {
         emit('update:modelValue', value);
+    }
+});
 
-        if (value) {
-            reset();
-        }
+// reset the draft every time the dialog is opened, like the mobile sheet does
+watch(() => props.modelValue, (value) => {
+    if (value) {
+        reset();
     }
 });
 
