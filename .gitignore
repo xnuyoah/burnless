@@ -165,3 +165,9 @@ ezbookkeeping
 /data/
 /storage/
 /log/
+
+# ZCode agent workspace metadata
+.zcode/
+
+# UI prototype/reference designs (not shipped code)
+原型/

@@ -2,8 +2,10 @@ package core
 
 import "fmt"
 
-// ApplicationName represents the application name
-const ApplicationName = "ezBookkeeping"
+// ApplicationName represents the application name.
+// Kept ASCII-safe because it is used in HTTP headers (User-Agent, X-Title),
+// the MCP server name and token user-agent records.
+const ApplicationName = "Burnless"
 
 // Version, CommitHash and BuildTime are set at build
 var (

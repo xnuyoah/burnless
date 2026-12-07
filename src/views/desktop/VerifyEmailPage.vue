@@ -70,7 +70,7 @@
 
                             <div class="auth-powered-by text-center">
                                 <span>Powered by </span>
-                                <a href="https://github.com/mayswind/ezbookkeeping" target="_blank">ezBookkeeping</a>&nbsp;<span>{{ version }}</span>
+                                <a href="https://github.com/mayswind/ezbookkeeping" target="_blank">记账不烧心</a>&nbsp;<span>{{ version }}</span>
                             </div>
                         </v-card-text>
                     </v-card>
